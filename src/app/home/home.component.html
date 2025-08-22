@@ -1,0 +1,104 @@
+<div class="container-fluid p-0">
+    <!-- introduction -->
+    <div class="bg-success text-light p-0">
+        <div class="row" style="max-width: 100%;">
+            <div class="col d-flex flex-column align-items-center justify-content-center">
+                <h1>CooksPedia25</h1>
+                <p style="text-align: justify;">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corrupti iste
+                    cumque animi aliquam
+                    doloremque neque repudiandae modi eveniet pariatur ipsa cum quidem nesciunt libero, vel veniam,
+                    assumenda quae et nobis? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio, laborum
+                    aut minima cupiditate distinctio, saepe ea omnis perspiciatis possimus iusto totam suscipit
+                    temporibus porro voluptas vitae ex quia ullam officia.</p>
+            </div>
+            <div class="col d-flex justify-content-center p-0">
+                <img src="https://pngmax.com/_next/image?url=https%3A%2F%2Fpng-max.s3.ap-south-1.amazonaws.com%2Flow%2F69d9ee62-646b-429b-bde3-80e25bb96ce5.png&w=1200&q=75"
+                    alt="introimg" class="w-50" id="intro">
+            </div>
+        </div>
+    </div>
+
+    <!-- sample recipes -->
+
+    <div class="p-3 w-100">
+        <h2 class="my-5 text-center">Popular Recipes of This Week</h2>
+
+        <div class="d-flex flex-wrap justify-content-around ">
+
+            @if(sampleRecipes.length>0){
+
+            @for(i of sampleRecipes;track $index){
+            <div class="card" style="width: 18rem;">
+                <img src="{{i.image}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title text-center">{{i.titlee}}</h5>
+                    <p class="text-center fw-bolder">Cuisine : {{i.cuisine}}</p>
+                </div>
+            </div>
+            }
+
+            }
+            @else{
+            <h3 class="text-center text-danger">No Recipes Available!</h3>
+            }
+
+
+
+        </div>
+
+    </div>
+
+    <!-- banner -->
+
+    <div class="container-fluid d-flex justify-content-center align-items-center" id="banner">
+        <div id="banner-in">
+            <h1 class="text-center">50+ Recipes That Very Quick And Fast</h1>
+            <h4 class="text-center">Find the perfect food ideas to start your day with the quick and easiest way</h4>
+        </div>
+    </div>
+
+    <!-- app download -->
+
+    <div class="container-fluid bg-success">
+        <div class="row">
+            <div class="col">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/android-app-development-illustration-download-in-svg-png-gif-file-formats--mobile-ios-cross-platform-pack-design-illustrations-9352779.png?f=webp"
+                    alt="img" class="img-fluid">
+            </div>
+            <div class="col d-flex flex-column justify-content-center text-light">
+                <h2 class="mb-2">Download The App</h2>
+                <h6 class="mb-2">Click on the link given below to download apk file for cookspedia android app</h6>
+                <a href="" class="btn btn-light" style="box-shadow: 10px 10px;">
+                    <i class="fa-solid fa-download text-primary fa-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- testimonials -->
+
+    <div class="container-fluid mb-5">
+        <h2 class="text-center my-3">User Testimonials</h2>
+        <div class="d-flex flex-wrap justify-content-around">
+            @if(testimonyList.length>0){
+            @for(i of testimonyList;track $index){
+            <div class="p-5 border shadow border-2 w-25" style="box-shadow: 4px 4px;">
+                <p style="text-align: justify;">
+                   {{i.testimony}}
+                </p>
+                <h6 class="float-end">-{{i.name}}</h6>
+            </div>
+            }
+            }
+            @else {
+                <h3 class="text-center text-danger">No Testimonies Available!!</h3>
+            }
+
+
+
+        </div>
+    </div>
+
+
+
+</div>

@@ -1,0 +1,14 @@
+<div class="container-fluid d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+
+    <div class="w-50 border shadow p-5 d-flex flex-column align-items-center">
+        <h1 class="text-center mb-3">Profile Picture</h1>
+        <!-- <form action=""> -->
+            <label for="inp">
+                <input type="file" (change)="getFile($event)" name="" id="inp" style="display: none;">
+                <img [src]="profilePicture" alt="" width="100%" style="cursor: pointer;">
+            </label><br>
+            <button (click)="handleSubmit()" class="btn btn-success">Update</button>
+        <!-- </form> -->
+    </div>
+
+</div>

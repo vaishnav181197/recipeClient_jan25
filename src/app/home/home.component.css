@@ -1,0 +1,22 @@
+#intro{
+    transition: transform 400ms;
+}
+
+#intro:hover{
+    transform: scale(1.2) rotate(45deg) ;
+}
+
+#banner{
+    background-image: url("https://t4.ftcdn.net/jpg/04/57/27/57/360_F_457275775_zKthn4tQlf9e9EgRSEDCLeXmlp3ayDyi.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 300px;
+    
+}
+
+#banner-in{
+    background-color: rgba(255,255,255, 0.5);
+    width: 70%;
+    padding: 30px;
+    text-shadow:10px 10px 10px;
+}

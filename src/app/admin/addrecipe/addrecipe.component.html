@@ -1,0 +1,130 @@
+<div class="container-fluid p-0" style="min-height: 100vh;width: 100vw;">
+    <div class="row w-100">
+        <div class="col-sm-6 col-md-3">
+            <div class="bg-dark text-light w-100 p-4 sticky-top" style="height: 100vh;">
+                <h2>
+                    <i class="fa-solid fa-user-tie fa-lg" style="color: #63E6BE;"></i>
+                    Admin Dashboard
+                </h2>
+                <div class="d-flex flex-column justify-content-around align-items-center" style="height: 70%;">
+                    <a routerLink="/admin" class="text-light w-75 p-3 border border-light fw-bolder"
+                        style="text-decoration: none;">
+                        Dashboard
+                        <i class="fa-solid fa-chart-simple" style="color: #FFD43B;"></i>
+                    </a>
+                    <a routerLink="/admin/recipelist" class="text-light w-75 p-3 border border-light fw-bolder"
+                        style="text-decoration: none;">
+                        Recipes
+                        <i class="fa-solid fa-bowl-food" style="color: #B197FC;"></i>
+                    </a>
+                    <a routerLink="/admin/userlist" class="text-light w-75 p-3 border border-light fw-bolder"
+                        style="text-decoration: none;">Users
+                        <i class="fa-solid fa-users" style="color: #74C0FC;"></i>
+
+                    </a>
+                    <a routerLink="/admin/downloads" class="text-light w-75 p-3 border border-light fw-bolder"
+                        style="text-decoration: none;">Downloads
+                        <i class="fa-solid fa-download" style="color: #B197FC;"></i>
+                    </a>
+                    <a routerLink="/admin/requests" class="text-light w-75 p-3 border border-light fw-bolder"
+                        style="text-decoration: none;">requests
+                        <i class="fa-solid fa-bell" style="color: #d913e7;"></i>
+                    </a>
+                    <button class="btn text-danger w-75 p-3 border border-light fw-bolder">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        Logout</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-9 d-flex justify-content-center align-items-center">
+
+            <div class="w-75 border shadow border-2 p-3">
+                <h4 class="text-center my-3">Add Recipe Details</h4>
+                <form action="" >
+                    <div class="row">
+                        <div class="col">
+                            <input type="text" name="name" [(ngModel)]="recipeData.name" placeholder="Name"
+                                class="form-control mb-3">
+                            <input type="number" name="cooktime" [(ngModel)]="recipeData.cookTimeMinutes"
+                                placeholder="Cooking Time(In Minutes)" class="form-control mb-3" id="">
+                            <input type="number" name="preptime" [(ngModel)]="recipeData.prepTimeMinutes"
+                                placeholder="Preperation Time(In Minutes)" class="form-control mb-3" id="">
+                            <label for="" class="text-center">Choose Cuisine : </label>
+                            <select name="cuisine" [(ngModel)]="recipeData.cuisine" id="" class="form-control mb-3">
+                                <option value="" disabled selected>Choose an Option</option>
+                                @if(cuisinelist.length>0){
+                                @for(i of cuisinelist;track $index){
+                                <option value="{{i}}">{{i}}</option>
+                                }
+                                }
+                            </select>
+                            <div class="d-flex mb-3">
+                                <textarea placeholder="Enter Ingredients" #ingredients class="form-control mb-3"></textarea>
+                                <button class="btn btn-info h-100" type="button" (click)="addIngredients(ingredients)">+</button>
+                            </div>
+                            @if(ingredientSet.length>0){
+                            <div class="border border-1 p-2">
+                                @for(i of ingredientSet;track $index){
+                                <div class="border mb-1 d-flex justify-content-between">
+                                    {{i}}
+                                    <button class="btn text-danger" type="button" (click)="removeIngredients(i)">X</button>
+                                </div>
+                                }
+                            </div>
+                            }
+                        </div>
+                        <div class="col">
+                            <input type="number" name="servings" [(ngModel)]="recipeData.servings"
+                                placeholder="Servings" class="form-control mb-3">
+                            <input type="number" name="cal" [(ngModel)]="recipeData.caloriesPerServing"
+                                placeholder="Calories Per Servings" class="form-control mb-3">
+                            <input type="text" name="img" [(ngModel)]="recipeData.image" placeholder="Recipe Image URL"
+                                class="form-control mb-3">
+                            <label for="" class="text-center">Choose Difficulty : </label>
+                            <select name="diff" [(ngModel)]="recipeData.difficulty" id="" class="form-control mb-3">
+                                <option value="" disabled selected>Choose an Option</option>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                            <div class="d-flex mb-3">
+                                <textarea placeholder="Enter Instructions" #instructions
+                                    class="form-control mb-3"></textarea>
+                                <button class="btn btn-info h-100" type="button"
+                                    (click)="addInstructions(instructions)">+</button>
+
+                            </div>
+                            @if(instructionSet.length>0){
+                            <div class="border border-1 p-2">
+                                @for(i of instructionSet;track $index){
+                                <div class="border mb-1 d-flex justify-content-between">
+                                    {{i}}
+                                    <button class="btn text-danger" type="button" (click)="removeInstructions(i)">X</button>
+                                </div>
+                                }
+                            </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="border border-2 border-dark ">
+                        <h6 class="text-center my-2">Choose MealType</h6>
+                        <div class="d-flex justify-content-around flex-wrap">
+                            @if(mealTypeList.length>0){
+                            @for(i of mealTypeList;track $index){
+                            <span class="p-1 mb-2 border-dark border border-1">
+                                <input type="checkbox" (change)="handleMealType($event)" [name]="i" [id]="i">
+                                {{i}}
+                            </span>
+                            }
+                            }
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button class="btn btn-success" type="button" (click)="handleSubmit()">Submit</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

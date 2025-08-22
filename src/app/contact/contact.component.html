@@ -1,0 +1,49 @@
+<div class="container-fluid p-0">
+    <div class="bg-success p-3 text-light">
+        <h1 class="text-center mb-3">Contact Us</h1>
+        <p style="text-align: justify;" class="mx-5">
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Amet molestiae alias fugiat, consequuntur modi
+            laboriosam odit. Eligendi minima assumenda nemo quam, accusantium libero, reiciendis vero eveniet, vitae
+            inventore expedita! Rerum!
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Reiciendis quisquam, odit cumque nostrum dolorum
+            nisi labore vitae nam mollitia eum dolores quos, sed, totam quasi est facere? Repudiandae, magni incidunt?
+        </p>
+    </div>
+    <div class="row w-100">
+        <div class="col d-flex flex-column justify-content-center px-4">
+            <h2>Get In Touch</h2>
+            <p style="text-align: justify;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quod fugiat
+                repellendus quisquam itaque
+                recusandae atque esse quam neque, quibusdam eos fugit magni cum optio accusamus praesentium numquam
+                assumenda quidem? Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate, blanditiis
+                consequatur totam voluptatibus architecto sint voluptas ipsam eligendi quia officia nesciunt
+                consequuntur voluptatum ut aut! Commodi delectus reprehenderit soluta amet?Lorem ipsum dolor sit amet
+                consectetur, adipisicing elit. Placeat culpa nesciunt quia sunt! Alias dignissimos corporis aspernatur
+                tempore, explicabo vero, eum cupiditate dolor iusto deserunt nulla. Excepturi eaque tempore provident!
+            </p>
+            <p class="my-5"><span class="bg-success p-1 rounded-circle"><i
+                        class="fa-solid fa-location-dot fa-lg text-light"></i></span> Address : ABC Tower,Calicut,656565
+            </p>
+            <p class="mb-5"><span class="bg-success p-1 rounded-circle"><i
+                        class="fa-solid fa-phone fa-lg text-light"></i></span> Phone : 98xxxxxxxx</p>
+            <p class="mb-5"><span class="bg-success p-1 rounded-circle"><i
+                        class="fa-solid fa-envelope fa-lg text-light"></i></span> Email : cookspediagmail.com</p>
+        </div>
+        <div class="col">
+            <div class="border border-3 border-dark shadow w-75 mx-auto p-3 my-5">
+                <h4 class="mb-3">Add Testimony</h4>
+                <form action="" (ngSubmit)="handleSubmit(testForm.value)" #testForm="ngForm">
+                    <input type="text" ngModel name="name" requierd minlength="3" placeholder="Name" class="form-control mb-3">
+                    <input type="email" ngModel name="email" placeholder="Email" required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" class="form-control mb-3">
+                    <textarea name="testimony" ngModel placeholder="Testimony" required minlength="5" class="form-control mb-3" id=""></textarea>
+                    @if(testForm.invalid){
+                        <span class="text-danger">*Invalid Input Values</span><br>
+                    }
+                    <p class="my-4" style="text-align: justify;">By submitting, You are agreeing with the terms and consitions of the website. We may use your
+                        details in our website</p>
+                    <button class="btn btn-success" [disabled]="testForm.invalid">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
